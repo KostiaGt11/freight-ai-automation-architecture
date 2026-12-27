@@ -1,0 +1,40 @@
+{
+  "name": "Tenant A — Intake & AI (Sample)",
+  "blueprint": {
+    "name": "Tenant A — Intake & AI (Sample)",
+    "flow": [
+      {
+        "id": 1,
+        "module": "telegram:WatchUpdates",
+        "parameters": { "__IMTCONN__": 100001 },
+        "mapper": {}
+      },
+      {
+        "id": 2,
+        "module": "datastore:GetRecord",
+        "parameters": { "datastore": 200001 },
+        "mapper": { "key": "{{lower(trim(1.message.chat.id))}}" }
+      },
+      {
+        "id": 3,
+        "module": "google-gemini-ai:createChatCompletion",
+        "parameters": { "__IMTCONN__": 100002 },
+        "mapper": {
+          "model": "gemini-flash-latest",
+          "responseMimeType": "application/json",
+          "prompt": "{{ifempty(1.message.text; emptystring)}}"
+        }
+      },
+      {
+        "id": 4,
+        "module": "http:MakeRequest",
+        "parameters": {},
+        "mapper": {
+          "url": "https://hook.example.com/dispatch",
+          "headers": [{ "name": "x-webhook-secret", "value": "REPLACE_WITH_TENANT_A_WEBHOOK_SECRET" }],
+          "jsonStringBodyContent": "{\"chat_id\": {{1.message.chat.id}}, \"intent\": \"new_request\"}"
+        }
+      }
+    ]
+  }
+}

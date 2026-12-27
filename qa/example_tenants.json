@@ -1,0 +1,17 @@
+{
+  "shared_datastores": [200099],
+  "scenarios": {
+    "tenant_a_intake.json": {
+      "allowed_connections": [100001, 100002],
+      "allowed_datastores": [200001, 200002],
+      "webhook_secret": "REPLACE_WITH_TENANT_A_WEBHOOK_SECRET",
+      "forbidden_markers": ["REPLACE_WITH_TENANT_B_WEBHOOK_SECRET"]
+    },
+    "tenant_a_dispatch.json": {
+      "allowed_connections": [100001, 100003],
+      "allowed_datastores": [200001, 200002],
+      "webhook_secret": "REPLACE_WITH_TENANT_A_WEBHOOK_SECRET",
+      "forbidden_markers": ["REPLACE_WITH_TENANT_B_WEBHOOK_SECRET"]
+    }
+  }
+}

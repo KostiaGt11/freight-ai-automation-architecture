@@ -1,0 +1,31 @@
+{
+  "name": "Tenant A — Approval & Dispatch (Sample)",
+  "blueprint": {
+    "name": "Tenant A — Approval & Dispatch (Sample)",
+    "flow": [
+      {
+        "id": 1,
+        "module": "gateway:CustomWebHook",
+        "parameters": {},
+        "mapper": {
+          "secret_check": "{{if(1.headers.x_webhook_secret = \"REPLACE_WITH_TENANT_A_WEBHOOK_SECRET\"; \"ok\"; \"deny\")}}"
+        }
+      },
+      {
+        "id": 2,
+        "module": "datastore:GetRecord",
+        "parameters": { "datastore": 200099 },
+        "mapper": { "key": "faq_global" }
+      },
+      {
+        "id": 3,
+        "module": "google-email:createDraft",
+        "parameters": { "__IMTCONN__": 100003 },
+        "mapper": {
+          "subject": "{{ifempty(1.subject; \"Quote Draft\")}}",
+          "html": "{{escapeHTML(1.summary)}}"
+        }
+      }
+    ]
+  }
+}

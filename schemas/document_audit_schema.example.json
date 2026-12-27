@@ -1,0 +1,51 @@
+{
+  "type": "OBJECT",
+  "required": [
+    "is_document_complete",
+    "missing_summary",
+    "totals",
+    "line_items"
+  ],
+  "properties": {
+    "is_document_complete": {
+      "type": "BOOLEAN",
+      "description": "True only when every line item includes description, quantity, weight, volume, and verified image."
+    },
+    "missing_summary": {
+      "type": "STRING",
+      "description": "Compact summary of missing fields per line item for operator review."
+    },
+    "totals": {
+      "type": "OBJECT",
+      "required": ["total_weight_kg", "total_volume_m3", "total_quantity_units", "declared_value_summary", "any_hazmat_suspect"],
+      "properties": {
+        "total_weight_kg": { "type": "NUMBER", "nullable": true },
+        "total_volume_m3": { "type": "NUMBER", "nullable": true },
+        "total_quantity_units": { "type": "INTEGER", "nullable": true },
+        "declared_value_summary": { "type": "STRING", "nullable": true },
+        "any_hazmat_suspect": { "type": "BOOLEAN" }
+      }
+    },
+    "line_items": {
+      "type": "ARRAY",
+      "items": {
+        "type": "OBJECT",
+        "required": ["row_num", "name_en", "brand", "quantity_units", "weight_kg", "volume_m3", "has_photo", "hazmat_suspect", "missing_fields"],
+        "properties": {
+          "row_num": { "type": "INTEGER" },
+          "name_en": { "type": "STRING" },
+          "brand": { "type": "STRING", "nullable": true },
+          "quantity_units": { "type": "INTEGER", "nullable": true },
+          "weight_kg": { "type": "NUMBER", "nullable": true },
+          "volume_m3": { "type": "NUMBER", "nullable": true },
+          "has_photo": { "type": "BOOLEAN" },
+          "hazmat_suspect": { "type": "BOOLEAN" },
+          "missing_fields": {
+            "type": "ARRAY",
+            "items": { "type": "STRING" }
+          }
+        }
+      }
+    }
+  }
+}

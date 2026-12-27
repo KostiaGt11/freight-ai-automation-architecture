@@ -1,0 +1,64 @@
+{
+  "type": "OBJECT",
+  "required": [
+    "intent",
+    "reply_to_client",
+    "should_stay_silent",
+    "all_data_collected",
+    "missing_fields",
+    "extracted_data"
+  ],
+  "properties": {
+    "intent": {
+      "type": "STRING",
+      "enum": ["new_request", "amend_request", "faq_question", "status_check", "smart_silence"],
+      "description": "High-level route selected by the intake classifier."
+    },
+    "reply_to_client": {
+      "type": "STRING",
+      "description": "Localized draft response for the user (empty when should_stay_silent is true)."
+    },
+    "should_stay_silent": {
+      "type": "BOOLEAN",
+      "description": "Smart Silence flag handing sensitive or already-answered threads to a human operator."
+    },
+    "all_data_collected": {
+      "type": "BOOLEAN",
+      "description": "True only when every required operational field and attached document passes validation."
+    },
+    "missing_fields": {
+      "type": "ARRAY",
+      "items": { "type": "STRING" },
+      "description": "Human-readable list of missing fields for logging and follow-up."
+    },
+    "extracted_data": {
+      "type": "OBJECT",
+      "required": [
+        "item_summary",
+        "weight_kg",
+        "volume_m3",
+        "declared_value",
+        "quantity_units",
+        "brand_name",
+        "brand_checked",
+        "hazmat_suspect",
+        "hazmat_checked",
+        "service_tier",
+        "readiness_status"
+      ],
+      "properties": {
+        "item_summary": { "type": "STRING", "nullable": true },
+        "weight_kg": { "type": "NUMBER", "nullable": true },
+        "volume_m3": { "type": "NUMBER", "nullable": true },
+        "declared_value": { "type": "STRING", "nullable": true },
+        "quantity_units": { "type": "INTEGER", "nullable": true },
+        "brand_name": { "type": "STRING", "nullable": true },
+        "brand_checked": { "type": "BOOLEAN" },
+        "hazmat_suspect": { "type": "BOOLEAN" },
+        "hazmat_checked": { "type": "BOOLEAN" },
+        "service_tier": { "type": "STRING", "nullable": true },
+        "readiness_status": { "type": "STRING", "nullable": true }
+      }
+    }
+  }
+}
